@@ -21,10 +21,15 @@
     -->
     <p>Games for: {{game_date}}</p>
 
-    <!-- Temp Message-->
-    <p>NFL games should appear here</p>
+    {% for game in games %}
+        <p>{{ game.team1 }} {{ game.score1 }} - {{ game.score2 }} {{ game.team2 }}</p>
+    {% endfor %}
 
-    <a href = "/games">Search another date</a>
+    {% if games|length == 0 %}
+        <p>No games found for this date</p>
+    {% endif %}
+
+    <a href = "/home">Search another date</a>
 </body>
 
 </html>
