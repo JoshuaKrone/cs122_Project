@@ -1,0 +1,35 @@
+<!doctype html>
+
+<html>
+
+<head>
+
+    <title>Game Stats</title>
+
+</head>
+
+<body>
+
+    <h1>Game Statistics</h1>
+
+    <table border = "1">
+        <tr>
+            <th>Stat</th>
+            <th>{{ team1 }}</th>
+            <th>{{ team2 }}</th>
+        </tr>
+
+        {% for row in stats %}
+        <tr>
+            <td>{{ row.label }}</td>
+            <td>{{ row.value1 }}</td>
+            <td>{{ row.value2 }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href = "/home">Back to Home</a>
+
+</body>
+
+</html>
