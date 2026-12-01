@@ -7,6 +7,28 @@
     <!-- Title of the Games Page-->
     <title>NFL Games</title>
 
+     <!-- Background styling -->
+    <style>
+
+        body {
+            /* Use the NFL logo as the background */
+            background-image: url("{{ url_for('static', filename='nfl_logo.png') }}");
+
+            /* Prevent the logo from repeating */
+            background-repeat: no-repeat;
+
+            /* Center the logo */
+            background-position: center;
+
+            /* Set the logo size */
+            background-size: 400px;
+
+            /* Keep the logo in place while scrolling */
+            background-attachment: fixed;
+        }
+
+    </style>
+
 </head>
 
 <body>
