@@ -26,7 +26,7 @@ body {
 }
 
 .container {
-    max-width: 760px;
+    max-width: 1100px;
     margin: 30px auto;
     background-color: #ffffff;
     padding: 24px 28px;
@@ -39,6 +39,10 @@ h1 {
     margin-top: 0;
     padding-bottom: 8px;
     border-bottom: 2px solid #d50a0a;
+}
+
+h2 {
+    color: #013369;
 }
 
 label {
@@ -150,4 +154,97 @@ tr:nth-child(even) td {
 
 .bar2 {
     background-color: #d50a0a;
+}
+
+.team-columns {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.team-column {
+    flex: 1;
+    min-width: 0;
+}
+
+.player-panel {
+    background-color: #ffffff;
+    color: #222222;
+    padding: 18px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    overflow-x: auto;
+}
+
+.player-panel h2 {
+    color: #013369;
+    border-bottom: 2px solid #d50a0a;
+    padding-bottom: 8px;
+}
+
+.player-panel h3 {
+    color: #013369;
+    font-size: 18px;
+    font-weight: normal;
+    margin-top: 26px;
+    margin-bottom: 8px;
+}
+
+.player-table {
+    width: 100%;
+    table-layout: auto;
+    margin-top: 8px;
+    background-color: #ffffff;
+    color: #222222;
+}
+
+.player-table th {
+    background-color: #013369;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 8px 6px;
+    border-bottom: 1px solid #bbbbbb;
+    white-space: nowrap;
+}
+
+.player-table td {
+    background-color: #ffffff;
+    color: #222222;
+    font-size: 13px;
+    padding: 8px 6px;
+    border-bottom: 1px solid #dddddd;
+    white-space: nowrap;
+}
+
+.player-table tr:nth-child(even) td {
+    background-color: #f4f5f7;
+    color: #222222;
+}
+
+.player-heading {
+    min-width: 130px;
+}
+
+.player-name {
+    min-width: 130px;
+    font-weight: normal;
+    color: #222222;
+}
+
+#team-chart,
+#player-chart-area {
+    margin-top: 18px;
+}
+
+@media (max-width: 850px) {
+
+    .team-columns {
+        flex-direction: column;
+    }
+
+    .team-column {
+        width: 100%;
+    }
+
 }

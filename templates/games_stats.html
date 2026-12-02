@@ -5,48 +5,47 @@
 
     <title>Game Stats</title>
 
-    <link rel = "stylesheet" href = "{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
 </head>
 
 <body>
 
-    <div class = "header">
-        <img src = "{{ url_for('static', filename='nfl_logo.png') }}" alt = "NFL logo">
+    <div class="header">
+        <img src="{{ url_for('static', filename='nfl_logo.png') }}" alt="NFL logo">
         <span>Data On The Field</span>
     </div>
 
-    <div class = "container">
+    <div class="container">
 
         <h1>Game Statistics</h1>
 
-        <p><span class = "team1-name">{{ team1 }}</span> vs <span class = "team2-name">{{ team2 }}</span></p>
+        <p>
+            <span class="team1-name">{{ team1 }}</span>
+            vs.
+            <span class="team2-name">{{ team2 }}</span>
+        </p>
 
-        <a href = "/games_stats?game_id={{ game_id }}&sort=az">
-            <button type = "button">Sort A-Z</button>
+
+        <h2>Team Statistics</h2>
+
+        <button type="button" onclick="showTeamTable()">
+            Table View
+        </button>
+
+        <button type="button" onclick="showTeamChart()">
+            Graph View
+        </button>
+
+        <a href="/games_stats?game_id={{ game_id }}&sort=az">
+            <button type="button">Sort A-Z</button>
         </a>
 
-        {% if view == "graph" %}
-            <a href = "/games_stats?game_id={{ game_id }}">
-                <button type = "button">Table View</button>
-            </a>
-        {% else %}
-            <a href = "/games_stats?game_id={{ game_id }}&view=graph">
-                <button type = "button">Graph View</button>
-            </a>
-        {% endif %}
 
-        <a href = "/download_stats?game_id={{ game_id }}">
-            <button type = "button">Export to CSV</button>
-        </a>
-
-        {% if view == "graph" %}
-
-            <img src = "/stats_chart?game_id={{ game_id }}" alt = "Stats chart" style = "max-width: 100%;">
-
-        {% else %}
+        <div id="team-table">
 
             <table>
+
                 <tr>
                     <th>Stat</th>
                     <th>{{ team1 }}</th>
@@ -54,19 +53,483 @@
                 </tr>
 
                 {% for row in stats %}
+
                 <tr>
                     <td>{{ row.label }}</td>
                     <td>{{ row.value1 }}</td>
                     <td>{{ row.value2 }}</td>
                 </tr>
+
                 {% endfor %}
+
             </table>
 
-        {% endif %}
+        </div>
 
-        <p><a href = "/home">Back to Home</a></p>
+
+        <div id="team-chart" style="display: none;">
+
+            <img id="stats-chart"
+                 data-chart-url="/stats_chart?game_id={{ game_id }}"
+                 alt="Stats chart"
+                 style="max-width: 100%;">
+
+        </div>
+
+
+        <h2>Player Statistics</h2>
+
+        <div class="team-columns">
+
+
+            <!-- First team -->
+            <div class="team-column player-panel">
+
+                <h2>{{ team1 }}</h2>
+
+                <button type="button" onclick="showPlayers('team1', 'offense')">
+                    Offense
+                </button>
+
+                <button type="button" onclick="showPlayers('team1', 'defense')">
+                    Defense
+                </button>
+
+
+                <!-- First team's offense -->
+                <div id="team1-offense">
+
+                    {% for group in team1_offense_groups %}
+
+                        <h3>{{ group.name }}</h3>
+
+                        <table class="player-table">
+
+                            <tr>
+
+                                <th class="player-heading">
+                                    Player
+                                </th>
+
+                                {% for header in group.headers %}
+
+                                    <th class="stat-header">
+                                        {{ header }}
+                                    </th>
+
+                                {% endfor %}
+
+                            </tr>
+
+                            {% for player in group.players %}
+
+                            <tr>
+
+                                <td class="player-name">
+                                    {{ player.name }}
+                                </td>
+
+                                {% for header in group.headers %}
+
+                                    <td>
+                                        {{ player.stat_values.get(header, "") }}
+                                    </td>
+
+                                {% endfor %}
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </table>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- First team's defense -->
+                <div id="team1-defense" style="display: none;">
+
+                    {% for group in team1_defense_groups %}
+
+                        <h3>{{ group.name }}</h3>
+
+                        <table class="player-table">
+
+                            <tr>
+
+                                <th class="player-heading">
+                                    Player
+                                </th>
+
+                                {% for header in group.headers %}
+
+                                    <th class="stat-header">
+                                        {{ header }}
+                                    </th>
+
+                                {% endfor %}
+
+                            </tr>
+
+                            {% for player in group.players %}
+
+                            <tr>
+
+                                <td class="player-name">
+                                    {{ player.name }}
+                                </td>
+
+                                {% for header in group.headers %}
+
+                                    <td>
+                                        {{ player.stat_values.get(header, "") }}
+                                    </td>
+
+                                {% endfor %}
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </table>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <!-- Second team -->
+            <div class="team-column player-panel">
+
+                <h2>{{ team2 }}</h2>
+
+                <button type="button" onclick="showPlayers('team2', 'offense')">
+                    Offense
+                </button>
+
+                <button type="button" onclick="showPlayers('team2', 'defense')">
+                    Defense
+                </button>
+
+
+                <!-- Second team's offense -->
+                <div id="team2-offense">
+
+                    {% for group in team2_offense_groups %}
+
+                        <h3>{{ group.name }}</h3>
+
+                        <table class="player-table">
+
+                            <tr>
+
+                                <th class="player-heading">
+                                    Player
+                                </th>
+
+                                {% for header in group.headers %}
+
+                                    <th class="stat-header">
+                                        {{ header }}
+                                    </th>
+
+                                {% endfor %}
+
+                            </tr>
+
+                            {% for player in group.players %}
+
+                            <tr>
+
+                                <td class="player-name">
+                                    {{ player.name }}
+                                </td>
+
+                                {% for header in group.headers %}
+
+                                    <td>
+                                        {{ player.stat_values.get(header, "") }}
+                                    </td>
+
+                                {% endfor %}
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </table>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- Second team's defense -->
+                <div id="team2-defense" style="display: none;">
+
+                    {% for group in team2_defense_groups %}
+
+                        <h3>{{ group.name }}</h3>
+
+                        <table class="player-table">
+
+                            <tr>
+
+                                <th class="player-heading">
+                                    Player
+                                </th>
+
+                                {% for header in group.headers %}
+
+                                    <th class="stat-header">
+                                        {{ header }}
+                                    </th>
+
+                                {% endfor %}
+
+                            </tr>
+
+                            {% for player in group.players %}
+
+                            <tr>
+
+                                <td class="player-name">
+                                    {{ player.name }}
+                                </td>
+
+                                {% for header in group.headers %}
+
+                                    <td>
+                                        {{ player.stat_values.get(header, "") }}
+                                    </td>
+
+                                {% endfor %}
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </table>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <h2>Compare Two Players</h2>
+
+        <form id="player-compare-form">
+
+            <input type="hidden" name="game_id" value="{{ game_id }}">
+
+            <label for="player1">
+                First player:
+            </label>
+
+            <select name="player1" id="player1" required>
+
+                {% for player in all_players %}
+
+                    <option value="{{ player.player_id }}">
+                        {{ player.name }} ({{ player.team }})
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+
+            <label for="player2">
+                Second player:
+            </label>
+
+            <select name="player2" id="player2" required>
+
+                {% for player in all_players %}
+
+                    <option value="{{ player.player_id }}">
+                        {{ player.name }} ({{ player.team }})
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button type="submit">
+                Compare Players
+            </button>
+
+        </form>
+
+
+        <div id="player-chart-area" style="display: none;">
+
+            <h2>Player Comparison</h2>
+
+            <img id="player-chart"
+                 alt="Player comparison chart"
+                 style="max-width: 100%;">
+
+        </div>
+
+
+        <p>
+            <a href="/home">
+                Back to Home
+            </a>
+        </p>
 
     </div>
+
+
+    <script>
+
+        function showPlayers(team, unit) {
+
+            document.getElementById(team + "-offense").style.display = "none";
+
+            document.getElementById(team + "-defense").style.display = "none";
+
+            document.getElementById(team + "-" + unit).style.display = "block";
+
+        }
+
+
+        function showTeamTable() {
+
+            document.getElementById("team-table").style.display = "block";
+
+            document.getElementById("team-chart").style.display = "none";
+
+        }
+
+
+        function showTeamChart() {
+
+            document.getElementById("team-table").style.display = "none";
+
+            document.getElementById("team-chart").style.display = "block";
+
+            let chart = document.getElementById("stats-chart");
+
+            chart.src = chart.dataset.chartUrl;
+
+        }
+
+
+        document.getElementById("player-compare-form").addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            let form = new FormData(event.target);
+
+            let parameters = new URLSearchParams(form);
+
+            let response = await fetch("/compare_players?" + parameters.toString());
+
+            let imageData = await response.blob();
+
+            let imageUrl = URL.createObjectURL(imageData);
+
+            document.getElementById("player-chart").src = imageUrl;
+
+            document.getElementById("player-chart-area").style.display = "block";
+
+        });
+
+
+        /*
+        Converts long API names into shorter,
+        cleaner table headings.
+        */
+        let statNames = {
+
+            "completions/passingAttempts": "C/ATT",
+            "passingYards": "YDS",
+            "passingTouchdowns": "TD",
+            "interceptions": "INT",
+            "sacks-sackYardsLost": "SACK",
+            "adjQBR": "ADJ QBR",
+            "QBRating": "RTG",
+
+            "rushingAttempts": "CAR",
+            "rushingYards": "YDS",
+            "yardsPerRushAttempt": "AVG",
+            "rushingTouchdowns": "TD",
+            "longRushing": "LONG",
+
+            "receptions": "REC",
+            "receivingYards": "YDS",
+            "yardsPerReception": "AVG",
+            "receivingTouchdowns": "TD",
+            "longReception": "LONG",
+            "targets": "TGT",
+
+            "fumbles": "FUM",
+            "fumblesLost": "LOST",
+
+            "totalTackles": "TKL",
+            "soloTackles": "SOLO",
+            "sacks": "SACK",
+            "tacklesForLoss": "TFL",
+            "passesDefended": "PD",
+            "forcedFumbles": "FF",
+            "fumblesRecovered": "FR",
+
+            "kickReturns": "RET",
+            "kickReturnYards": "YDS",
+            "yardsPerKickReturn": "AVG",
+            "longKickReturn": "LONG",
+            "kickReturnTouchdowns": "TD",
+
+            "puntReturns": "RET",
+            "puntReturnYards": "YDS",
+            "yardsPerPuntReturn": "AVG",
+            "longPuntReturn": "LONG",
+            "puntReturnTouchdowns": "TD",
+
+            "fieldGoalsMade/fieldGoalAttempts": "FG",
+            "fieldGoalPct": "FG%",
+            "longFieldGoalMade": "LONG",
+
+            "extraPointsMade/extraPointAttempts": "XP",
+            "totalKickingPoints": "PTS"
+
+        };
+
+
+        document.querySelectorAll(".stat-header").forEach(function(header) {
+
+            let originalName = header.textContent.trim();
+
+            if (statNames[originalName]) {
+
+                header.textContent = statNames[originalName];
+
+            }
+
+            else {
+
+                let spacedName = originalName.replace(
+                    /([a-z])([A-Z])/g,
+                    "$1 $2"
+                );
+
+                header.textContent = spacedName.toUpperCase();
+
+            }
+
+        });
+
+    </script>
 
 </body>
 
