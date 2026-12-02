@@ -1,56 +1,72 @@
 <!doctype html>
-
 <html>
 
 <head>
 
     <title>Game Stats</title>
 
-     <!-- Background styling -->
-    <style>
-
-        body {
-            /* Use the NFL logo as the background */
-            background-image: url("{{ url_for('static', filename='nfl_logo.png') }}");
-
-            /* Prevent the logo from repeating */
-            background-repeat: no-repeat;
-
-            /* Center the logo */
-            background-position: center;
-
-            /* Set the logo size */
-            background-size: 400px;
-
-            /* Keep the logo in place while scrolling */
-            background-attachment: fixed;
-        }
-
-    </style>
+    <link rel = "stylesheet" href = "{{ url_for('static', filename='style.css') }}">
 
 </head>
 
 <body>
 
-    <h1>Game Statistics</h1>
+    <div class = "header">
+        <img src = "{{ url_for('static', filename='nfl_logo.png') }}" alt = "NFL logo">
+        <span>Data On The Field</span>
+    </div>
 
-    <table border = "1">
-        <tr>
-            <th>Stat</th>
-            <th>{{ team1 }}</th>
-            <th>{{ team2 }}</th>
-        </tr>
+    <div class = "container">
 
-        {% for row in stats %}
-        <tr>
-            <td>{{ row.label }}</td>
-            <td>{{ row.value1 }}</td>
-            <td>{{ row.value2 }}</td>
-        </tr>
-        {% endfor %}
-    </table>
+        <h1>Game Statistics</h1>
 
-    <a href = "/home">Back to Home</a>
+        <p><span class = "team1-name">{{ team1 }}</span> vs <span class = "team2-name">{{ team2 }}</span></p>
+
+        <a href = "/games_stats?game_id={{ game_id }}&sort=az">
+            <button type = "button">Sort A-Z</button>
+        </a>
+
+        {% if view == "graph" %}
+            <a href = "/games_stats?game_id={{ game_id }}">
+                <button type = "button">Table View</button>
+            </a>
+        {% else %}
+            <a href = "/games_stats?game_id={{ game_id }}&view=graph">
+                <button type = "button">Graph View</button>
+            </a>
+        {% endif %}
+
+        <a href = "/download_stats?game_id={{ game_id }}">
+            <button type = "button">Export to CSV</button>
+        </a>
+
+        {% if view == "graph" %}
+
+            <img src = "/stats_chart?game_id={{ game_id }}" alt = "Stats chart" style = "max-width: 100%;">
+
+        {% else %}
+
+            <table>
+                <tr>
+                    <th>Stat</th>
+                    <th>{{ team1 }}</th>
+                    <th>{{ team2 }}</th>
+                </tr>
+
+                {% for row in stats %}
+                <tr>
+                    <td>{{ row.label }}</td>
+                    <td>{{ row.value1 }}</td>
+                    <td>{{ row.value2 }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+
+        {% endif %}
+
+        <p><a href = "/home">Back to Home</a></p>
+
+    </div>
 
 </body>
 

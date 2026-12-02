@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+
+<head>
+
+    <title>Compare Games</title>
+
+    <link rel = "stylesheet" href = "{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class = "header">
+        <img src = "{{ url_for('static', filename='nfl_logo.png') }}" alt = "NFL logo">
+        <span>Data On The Field</span>
+    </div>
+
+    <div class = "container">
+
+        <h1>Game Comparison</h1>
+
+        <a href = "/download_compare?game1={{ game1 }}&game2={{ game2 }}">
+            <button type = "button">Export to CSV</button>
+        </a>
+
+        <img src = "/compare_chart?game1={{ game1 }}&game2={{ game2 }}" alt = "Comparison chart" style = "max-width: 100%;">
+
+        <h1>Comparison Heatmap</h1>
+
+        <img src = "/compare_heatmap?game1={{ game1 }}&game2={{ game2 }}" alt = "Comparison heatmap" style = "max-width: 100%;">
+
+        <h1>Line Graph</h1>
+
+        <img src = "/compare_line?game1={{ game1 }}&game2={{ game2 }}" alt = "Comparison line" style = "max-width: 100%;">
+
+        <h1>Total Yards Share</h1>
+
+        <img src = "/compare_pie?game1={{ game1 }}&game2={{ game2 }}" alt = "Yards pie" style = "max-width: 100%;">
+
+        <h1>Stat Scatter</h1>
+
+        <img src = "/compare_scatter?game1={{ game1 }}&game2={{ game2 }}" alt = "Stat scatter" style = "max-width: 100%;">
+
+        <p><a href = "/games?game_date={{ game_date }}">Back to Games</a></p>
+
+    </div>
+
+</body>
+
+</html>

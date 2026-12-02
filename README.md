@@ -13,7 +13,7 @@ In this project we are going to collect data of all tracked NFL games. We will t
 # How To Run
 1. Install the required packages:
 ```
-pip install flask requests
+pip install flask requests matplotlib
 ```
 2. Start the application:
 ```

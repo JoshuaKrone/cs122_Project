@@ -1,68 +1,44 @@
 <!doctype html>
 <html>
 
-<!--This is the header of the html script-->
 <head>
 
-    <!--Add a title to this html script-->
     <title>Data On The Field</title>
 
-    <!--Add a description to this html script-->
     <meta name = "description" content = "Search for NFL games and statistics by date">
 
-     <!-- Background styling -->
-    <style>
+    <link rel = "stylesheet" href = "{{ url_for('static', filename='style.css') }}">
 
-        body {
-            /* Use the NFL logo as the background */
-            background-image: url("{{ url_for('static', filename='nfl_logo.png') }}");
-
-            /* Prevent the logo from repeating */
-            background-repeat: no-repeat;
-
-            /* Center the logo */
-            background-position: center;
-
-            /* Set the logo size */
-            background-size: 400px;
-
-            /* Keep the logo in place while scrolling */
-            background-attachment: fixed;
-        }
-
-    </style>
 </head>
 
-
-
-<!--This is the body of the html script-->
 <body>
-    <!-- main title-->
-    <h1>Data On The Field</h1>
 
-    <!-- Instructions-->
-    <p>Search for NFL game by Entering a date</p>
+    <div class = "header">
+        <img src = "{{ url_for('static', filename='nfl_logo.png') }}" alt = "NFL logo">
+        <span>Data On The Field</span>
+    </div>
 
-    <!-- Form for User to Enter Date
-        Sends user to /games page
-    -->
-    <form action = "/games" method = "get">
+    <div class = "container">
 
-        <label for = "game_date">Enter a Date:</label>
+        <h1>Search Games</h1>
 
-        <!-- Creates a date selection box -->
-        <input type = "date" name = "game_date" id = "game_date" required>
+        <p>Search for an NFL game by entering a date</p>
 
-        <!-- Creates Button to submit form -->
-        <button type = "submit">Search Games</button>
-    </form>
+        <form action = "/games" method = "get">
 
-    <a href = "/games?game_date={{ today }}">
-        <button type = "button">Today's Games</button>
-    </a>
+            <label for = "game_date">Enter a Date:</label>
 
+            <input type = "date" name = "game_date" id = "game_date" required>
+
+            <button type = "submit">Search Games</button>
+        </form>
+
+        <a href = "/games?game_date={{ today }}">
+            <button type = "button">Today's Games</button>
+        </a>
+
+    </div>
 
 </body>
-
 
 </html>

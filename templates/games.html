@@ -1,80 +1,87 @@
 <!doctype html>
-
 <html>
 
 <head>
 
-    <!-- Title of the Games Page-->
     <title>NFL Games</title>
 
-     <!-- Background styling -->
-    <style>
-
-        body {
-            /* Use the NFL logo as the background */
-            background-image: url("{{ url_for('static', filename='nfl_logo.png') }}");
-
-            /* Prevent the logo from repeating */
-            background-repeat: no-repeat;
-
-            /* Center the logo */
-            background-position: center;
-
-            /* Set the logo size */
-            background-size: 400px;
-
-            /* Keep the logo in place while scrolling */
-            background-attachment: fixed;
-        }
-
-    </style>
+    <link rel = "stylesheet" href = "{{ url_for('static', filename='style.css') }}">
 
 </head>
 
 <body>
 
-    <h1>NFL Games</h1>
+    <div class = "header">
+        <img src = "{{ url_for('static', filename='nfl_logo.png') }}" alt = "NFL logo">
+        <span>Data On The Field</span>
+    </div>
 
-    <!--
-    The double curly brackets are Jinja syntax.
+    <div class = "container">
 
-    Flask sends game_date from Python, and
-    {{ game_date }} displays its value here.
-    -->
-    <p>Games for: {{game_date}}</p>
+        <h1>NFL Games</h1>
 
-    <form action = "/games" method = "get">
-        <input type = "hidden" name = "game_date" value = "{{ game_date }}">
+        <p>Games for: {{ game_date }}</p>
 
-        <label for = "team">Filter by team:</label>
+        <form action = "/games" method = "get">
+            <input type = "hidden" name = "game_date" value = "{{ game_date }}">
 
-        <select name = "team" id = "team">
-            <option value = "">All Teams</option>
-            {% for team in teams %}
-                <option value = "{{ team }}" {% if team == team_filter %}selected{% endif %}>{{ team }}</option>
-            {% endfor %}
-        </select>
+            <label for = "team">Filter by team:</label>
 
-        <button type = "submit">Filter</button>
-    </form>
+            <select name = "team" id = "team">
+                <option value = "">All Teams</option>
+                {% for team in teams %}
+                    <option value = "{{ team }}" {% if team == team_filter %}selected{% endif %}>{{ team }}</option>
+                {% endfor %}
+            </select>
 
-    <a href = "/games?game_date={{ game_date }}{% if team_filter %}&team={{ team_filter }}{% endif %}&sort=points">
-        <button type = "button">Sort by Score</button>
-    </a>
+            <button type = "submit">Filter</button>
+        </form>
 
-    {% for game in games %}
-        <p>{{ game.team1 }} {{ game.score1 }} - {{ game.score2 }} {{ game.team2 }}
-            <a href = "/games_stats?game_id={{ game.id }}">
-                <button type = "button">View Stats</button>
-            </a>
-        </p>
-    {% endfor %}
+        <a href = "/games?game_date={{ game_date }}{% if team_filter %}&team={{ team_filter }}{% endif %}&sort=points">
+            <button type = "button">Sort by Score</button>
+        </a>
 
-    {% if games|length == 0 %}
-        <p>No games found for this date</p>
-    {% endif %}
+        <form action = "/compare" method = "get">
+            <input type = "hidden" name = "game_date" value = "{{ game_date }}">
 
-    <a href = "/home">Search another date</a>
+            <label for = "game1">Compare two games:</label>
+
+            <select name = "game1" id = "game1">
+                {% for game in games %}
+                    <option value = "{{ game.id }}">{{ game.team1 }} vs {{ game.team2 }}</option>
+                {% endfor %}
+            </select>
+
+            <select name = "game2" id = "game2">
+                {% for game in games %}
+                    <option value = "{{ game.id }}">{{ game.team1 }} vs {{ game.team2 }}</option>
+                {% endfor %}
+            </select>
+
+            <button type = "submit">Compare</button>
+        </form>
+
+        {% for game in games %}
+            <p class = "game">{{ game.team1 }} {{ game.score1 }} - {{ game.score2 }} {{ game.team2 }}
+                <a href = "/games_stats?game_id={{ game.id }}">
+                    <button type = "button">View Stats</button>
+                </a>
+            </p>
+        {% endfor %}
+
+        {% if games|length == 0 %}
+            <p>No games found for this date</p>
+        {% endif %}
+
+        {% if games|length > 0 %}
+            <h1>Score Distribution</h1>
+            <img src = "/score_histogram?game_date={{ game_date }}" alt = "Score histogram" style = "max-width: 100%;">
+        {% endif %}
+
+        <p><a href = "/home">Search another date</a></p>
+
+    </div>
+
 </body>
 
 </html>
