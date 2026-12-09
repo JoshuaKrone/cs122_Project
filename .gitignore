@@ -219,5 +219,6 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Cached game data
-data/
+# Cached game data: the pre-fetched CSVs in data/ are intentionally committed
+# so the app has sample data on a fresh clone (it reads these before ever calling
+# the ESPN API). Any new CSVs the app fetches at runtime also land in data/.
